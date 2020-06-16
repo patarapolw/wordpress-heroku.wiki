@@ -1,15 +1,25 @@
-I forked <https://github.com/PhilippHeuer/wordpress-heroku> according to <https://dev.to/aryaziai/complete-guide-to-hosting-wordpress-on-heroku-with-ssl-certification-4f2l>.
+The idea was originally from <https://dev.to/aryaziai/complete-guide-to-hosting-wordpress-on-heroku-with-ssl-certification-4f2l>, using [PhilippHeuer/wordpress-heroku](https://github.com/PhilippHeuer/wordpress-heroku).
 
-Also, `composer` (a PHP package manager) has to be globally installed.
+`composer` (a PHP package manager) has to be globally installed.
 
 <https://getcomposer.org/doc/00-intro.md#globally>
 
-Then, make a new branch, that you would edit the theme.
+Make a new repo, where you would edit the theme.
 
 ```sh
+cd <YOUR_REPO>
+git init
+git remote upstream add git@github.com:PhilippHeuer/wordpress-heroku.git
+git fetch
+git pull upstream/master master
+
 heroku create -a <YOUR_APP_NAME>
 heroku addons:create jawsdb-maria
 heroku config:get JAWSDB_MARIA_URL # and copy to CUSTOM_DB_URL
+
+# Create .env
+cp .env.example .env
+# Then, edit .env
 
 # Then, edit the posts with
 php wp-cli.phar server --host=0.0.0.0 --port=80 --path=web
@@ -35,5 +45,5 @@ heroku config:set \
 Now you can deploy your project to heroku (or when you update your application):
 
 ```sh
-git push heroku <YOUR_BRANCH_NAME>:master
+git push heroku master
 ```
