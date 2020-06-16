@@ -21,6 +21,7 @@ heroku config:get JAWSDB_MARIA_URL # and copy to CUSTOM_DB_URL
 cp .env.example .env
 # Then, edit .env
 
+composer install
 # Then, edit the posts with
 php wp-cli.phar server --host=0.0.0.0 --port=80 --path=web
 ```
