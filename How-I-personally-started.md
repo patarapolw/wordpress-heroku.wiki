@@ -9,9 +9,9 @@ Make a new repo, where you would edit the theme.
 ```sh
 cd <YOUR_REPO>
 git init
-git remote upstream add git@github.com:PhilippHeuer/wordpress-heroku.git
-git fetch
-git pull upstream/master master
+git remote add upstream git@github.com:PhilippHeuer/wordpress-heroku.git
+git fetch upstream
+git pull upstream master
 
 heroku create -a <YOUR_APP_NAME>
 heroku addons:create jawsdb-maria
